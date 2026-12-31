@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123b39"><title>大学物理选择题</title>
+<style>
+*{box-sizing:border-box}html{--viz-series-1:#087574;scroll-padding-top:90px;background:#eef3ef;color:#163635;font:16px/1.7 system-ui,sans-serif}body,p,h1{margin:0}#phmix{max-width:700px;margin:auto;padding:0 12px 125px}
+header{position:sticky;top:0;z-index:2;background:#123b39;color:white;margin:0 -12px;padding:10px 16px 12px}
+.line,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:18px;letter-spacing:1px}#phscore{font-variant-numeric:tabular-nums;color:#d5f894}
+progress{display:block;margin-top:9px;width:100%;height:5px;border:none;accent-color:#caf793}progress::-webkit-progress-bar{background:#456461}progress::-webkit-progress-value{background:#caf793}
+section,details{margin-top:14px;background:white;border-radius:17px;padding:16px;box-shadow:0 2px 8px #123b3908;overflow-wrap:anywhere}
+section>p:first-child{font-size:17px;font-weight:520;margin-bottom:14px}
+.drawing{display:block;max-width:100%;height:auto;margin:10px auto}
+.drawing text{fill:currentColor;stroke:none}
+.viz-grid,.opts{display:grid;gap:10px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+label{display:flex;gap:10px;align-items:center;padding:12px;border:1.5px solid #dfe7e3;border-radius:12px;min-height:54px;height:100%;cursor:pointer}
+input{width:19px;height:19px;margin:0;flex:none;accent-color:#087574}
+label:has(:checked){background:#e2f6ee;border-color:#04735e}
+.pic label{display:block;padding:7px}.pic input{vertical-align:middle;margin-right:6px}
+button,summary{cursor:pointer;font:inherit;touch-action:manipulation}button{background:#e4eeea;color:#123b39;min-height:46px;border:none;border-radius:12px;padding:8px 13px;font-weight:550}
+footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,700px);background:white;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 16px #123b3912}
+#phsubmit{background:#08675a;color:white;flex:1}#phnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px;margin:12px 0}
+#phnav button{padding:0}.yes{background:#14685f;color:white}.no{background:#ffe1dc;color:#931e0c}
+.bad{color:#a02919}.good{color:#08745c}.result:not(:empty){margin-top:12px;font-weight:600}
+small,.text-small{display:block;color:#526c67;font-size:14px;margin-top:6px}
+details{padding:12px 15px}nav{margin-top:10px}#phreview{margin-top:14px}#phreview button{margin:3px}
+@media(max-width:370px){section{padding:12px}.opts{grid-template-columns:1fr}footer button{font-size:14px;padding:8px}}
+</style>
+<body><main id="phmix"><header><div class="line"><h1>大学物理选择题</h1><span id="phscore" aria-live="polite"></span></div><progress id="phbar"></progress></header>
+<noscript>请在支持 JavaScript 的浏览器中打开这个文件。</noscript>
+<details id="phpanel"><summary>答题卡 · 点击题号跳转</summary><div id="phnav"></div><small>配图按教材照片重绘。12-5 仅有三个可见选项，11-4 的条纹数按照片辨认为 7。</small></details>
+<small id="phsave"></small><div id="phreview"></div><div id="phitems"></div>
+<footer><button id="phtop">答题卡</button><button id="phagain">重新抽题</button><button id="phsubmit"></button></footer></main><script>
+(()=>{
+const root=document.getElementById('phmix'),get=id=>root.querySelector('#ph'+id)
+const data=`9-1|B|一个质点作简谐振动，振幅为 A，在起始时刻质点的位移为 −A/2，且向 x 轴正方向运动，代表此简谐振动的旋转矢量为（　）|1|2|3|4
+9-2|D|已知某简谐振动的振动曲线如图所示，则此简谐振动的运动方程（x 的单位为 cm，t 的单位为 s）为（　）|x = 2cos(⅔πt − ⅔π)|x = 2cos(⅔πt + ⅔π)|x = 2cos(⁴⁄₃πt − ⅔π)|x = 2cos(⁴⁄₃πt + ⅔π)
+9-3|B|两个同周期简谐振动的曲线如图所示，x₁ 的相位比 x₂ 的相位（　）|落后 π/2|超前 π/2|落后 π|超前 π
+9-4|C|一质点作简谐振动，其周期为 T。当质点由平衡位置向 x 轴正方向运动时，从 1/2 最大位移处运动到最大位移处这段路程所需要的时间为（　）|T/12|T/8|T/6|T/4
+9-5|C|当质点以频率 ν 作简谐振动时，它的动能的变化频率为（　）|ν/2|ν|2ν|4ν
+9-6|D|图中所示为两个简谐振动的曲线，若这两个简谐振动叠加，则合成的余弦振动的初相位为（　）|3π/2|π/2|π|0
+10-1|D|图（a）表示 t = 0 时的简谐波的波形图，波沿 x 轴正方向传播，图（b）为一质点振动曲线，则图（a）所表示的 x = 0 处质元振动的初相位与图（b）所表示的振动的初相位分别为（　）|均为零|均为 π/2|均为 −π/2|π/2 与 −π/2|−π/2 与 π/2
+10-2|C|机械波的表达式为 y = 0.05cos(6πt + 0.06πx)，式中 y 和 x 的单位为 m，t 的单位为 s，则（　）|波长为 5 m|波速为 10 m·s⁻¹|周期为 1/3 s|波沿 x 轴正方向传播
+10-3|D|一平面简谐波沿 x 轴负方向传播，角频率为 ω，波速为 u。设 t = T/4 时刻的波形如图所示，则该波的表达式为（　）|y = Acos[ω(t − x/u) + π]|y = Acos[ω(t − x/u) − π/2]|y = Acos[ω(t + x/u) − π/2]|y = Acos[ω(t + x/u) + π]
+10-4|D|如图所示，两列波长为 λ 的相干波在点 P 相遇。波在点 S₁ 振动的初相是 φ₁，点 S₁ 到点 P 的距离是 r₁，波在点 S₂ 的初相是 φ₂，点 S₂ 到点 P 的距离是 r₂。以 k 代表零或正、负整数，则点 P 是干涉极大的条件为（　）|r₂ − r₁ = kπ|φ₂ − φ₁ = 2kπ|φ₂ − φ₁ + 2π(r₂ − r₁)/λ = 2kπ|φ₂ − φ₁ + 2π(r₁ − r₂)/λ = 2kπ
+10-5|B|在驻波中，两个相邻波节间各质元的振动（　）|振幅相同，相位相同|振幅不同，相位相同|振幅相同，相位不同|振幅不同，相位不同
+10-6|C|在驻波中，一个波节的两侧各质元的振动（　）|对称点的振幅相同，相位相同|对称点的振幅不同，相位相同|对称点的振幅相同，相位相反|对称点的振幅不同，相位相反
+11-1|B|在双缝干涉实验中，若单色光源 S 到两缝 S₁、S₂ 距离相等，则观察屏上中央明纹位于图中 O 处。现将光源 S 向下移动到示意图中的 S′ 位置，则（　）|中央明纹向上移动，且条纹间距增大|中央明纹向上移动，且条纹间距不变|中央明纹向下移动，且条纹间距增大|中央明纹向下移动，且条纹间距不变
+11-2|B|如图所示，折射率为 n₂、厚度为 e 的透明介质薄膜的上方和下方的透明介质的折射率分别为 n₁ 和 n₃，且 n₁ ＜ n₂，n₂ ＞ n₃，若用波长为 λ 的单色平行光垂直入射到该薄膜上，则从薄膜上、下两表面反射的光束的光程差是（　）|2n₂e|2n₂e − λ/2|2n₂e − λ|2n₂e − λ/(2n₂)
+11-3|C|如图所示，两个直径有微小差别的彼此平行的滚柱之间的距离为 L，夹在两块平面晶体的中间，形成空气劈尖。当单色光垂直入射时，产生等厚干涉条纹。如果滚柱之间的距离 L 变小，那么在 L 范围内干涉条纹的（　）|数目减小，间距变大|数目减小，间距不变|数目不变，间距变小|数目增加，间距变小
+11-4|C|迈克耳孙干涉仪的一条光路中放入一片折射率 n = 1.4 的透明薄膜后，发生了 7 条干涉条纹的移动，如果入射光波长为 589.0 nm，那么透明薄膜的厚度为（　）|10 307.5 nm|1 472.5 nm|5 153.8 nm|2 945.0 nm
+11-5|B|在单缝夫琅禾费衍射实验中，波长为 λ 的单色光垂直入射在宽度为 3λ 的单缝上，对应于衍射角为 30° 的方向，单缝处波阵面可分成的半波带数目为（　）|2 个|3 个|4 个|6 个
+11-6|D|波长 λ = 550 nm 的单色光垂直入射于光栅常量 d = 1.0×10⁻⁴ cm 的光栅上，可观察到的光谱线的最大级次为（　）|4|3|2|1
+11-7|C|三个偏振片 P₁、P₂ 与 P₃ 堆叠在一起，P₁ 与 P₃ 的偏振化方向相互垂直，P₂ 与 P₁ 的偏振化方向间的夹角为 45°。强度为 I₀ 的自然光入射于偏振片 P₁，并依次透过偏振片 P₁、P₂ 与 P₃，则通过三个偏振片后的光强为（　）|I₀/16|3I₀/8|I₀/8|I₀/4
+11-8|B|一束自然光自空气射向一块平板玻璃，如图所示。设入射角等于布儒斯特角 iᴮ，则在界面 2 的反射光（　）|是自然光|是线偏振光且光矢量的振动方向垂直于入射面|是线偏振光且光矢量的振动方向平行于入射面|是部分偏振光
+11-9|C|在水中的鱼看来，水面上和岸上的所有景物都出现在一倒立圆锥中，其顶角为（　）|48.8°|41.2°|97.6°|82.4°
+12-1|C|处于平衡状态的一瓶氢气和一瓶氦气的分子数密度相同，分子的平均平动动能也相同，则它们（　）|温度、压强都不相同|温度相同，但氢气压强大于氦气的压强|温度、压强都相同|温度相同，但氢气压强小于氦气的压强
+12-2|D|1 mol 氦气和 1 mol 氧气（视为刚性双原子分子理想气体），当温度为 T 时，其内能分别为（　）|³⁄₂RT，⁵⁄₂kT|³⁄₂kT，⁵⁄₂kT|³⁄₂RT，³⁄₂RT|³⁄₂RT，⁵⁄₂RT
+12-3|C|三个容器 A、B、C 中装有同种理想气体，其分子数密度 n 相同，而方均根速率之比为 √⟨vₐ²⟩ ∶ √⟨vᵦ²⟩ ∶ √⟨v𝒸²⟩ = 1 ∶ 2 ∶ 4，则其压强之比 p_A ∶ p_B ∶ p_C 为（　）|1 ∶ 2 ∶ 4|1 ∶ 4 ∶ 8|1 ∶ 4 ∶ 16|4 ∶ 2 ∶ 1
+12-4|B|在一个体积不变的容器中，贮有一定量的某种理想气体。温度为 T₀ 时，气体分子的平均速率为 v̄₀，平均碰撞频率为 Z̄₀，平均自由程为 λ̄₀，当气体温度升高为 4T₀ 时，气体分子的平均速率 v̄、平均碰撞频率 Z̄ 和平均自由程 λ̄ 分别为（　）|v̄ = 4v̄₀，Z̄ = 4Z̄₀，λ̄ = 4λ̄₀|v̄ = 2v̄₀，Z̄ = 2Z̄₀，λ̄ = λ̄₀|v̄ = 2v̄₀，Z̄ = 2Z̄₀，λ̄ = 4λ̄₀|v̄ = 4v̄₀，Z̄ = 2Z̄₀，λ̄ = λ̄₀
+12-5|B|已知 n 为分子数密度，f(v) 为麦克斯韦速率分布函数，则 nf(v) dv 表示（　）|速率 v 附近，dv 区间内的分子数|单位体积内速率在 v～v+dv 区间内的分子数|速率 v 附近，dv 区间内分子数占总分子数的比率
+13-1|B|如图所示，bca 为理想气体绝热过程，b1a 和 b2a 是任意过程，则上述两过程中气体做功与吸收热量的情况是（　）|b1a 过程放热，做负功；b2a 过程放热，做负功|b1a 过程吸热，做负功；b2a 过程放热，做负功|b1a 过程吸热，做正功；b2a 过程吸热，做负功|b1a 过程放热，做正功；b2a 过程吸热，做正功
+13-2|B|如图所示，一定量的理想气体由平衡态 A 变到平衡态 B，且它们的压强相等，即 p_A = p_B。则在状态 A 和状态 B 之间，气体无论经过的是什么过程，气体必然（　）|对外做正功|内能增加|从外界吸热|向外界放热
+13-3|C|两个相同的刚性容器，一个盛有氦气，一个盛有氢气（均视为刚性分子理想气体），开始时它们的压强和温度都相同，现将 3 J 热量传给氦气，使之升高到一定的温度。若使氢气也升高同样的温度，则应向氢气传递的热量为（　）|6 J|3 J|5 J|10 J
+13-4|B|气体经历如图所示的循环过程，在这个循环过程中，外界传给气体的净热量是（　）|3.2×10⁴ J|1.8×10⁴ J|2.4×10⁴ J|0 J
+13-5|B|一台工作于温度分别为 327 ℃ 和 27 ℃ 的高温热源与低温热源之间的卡诺热机，每经历一个循环吸热 2 000 J，则对外做功（　）|2 000 J|1 000 J|4 000 J|500 J
+13-6|A|根据热力学第二定律（　）|自然界中的一切自发过程都是不可逆的|不可逆过程就是不能向相反方向进行的过程|热量可以从高温物体传到低温物体，但不能从低温物体传到高温物体|任何过程总是沿着熵增加的方向进行
+13-7|D|有人想象了如图所示的四个理想气体的循环过程，则在理论上可以实现的为（　）|1|2|3|4`.split(String.fromCharCode(10)).map(s=>s.trim().split('|'))
+const path=(d,attr='')=>'<path d="'+d+'" '+attr+'/>',dash=d=>path(d,'stroke-dasharray="4 3" opacity=".6"'),dot=(x,y,r=3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="currentColor"/>',tx=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>',labels=(...a)=>a.map(v=>tx(...v)).join(''),line=(x,y,u,v)=>path('M'+x+' '+y+'L'+u+' '+v)+ '<path fill="currentColor" transform="translate('+u+' '+v+') rotate('+Math.atan2(v-y,u-x)*180/Math.PI+')" d="M0 0L-6 -2L-6 2Z"/>'
+const fig=(s,alt,w=280,h=150)=>'<svg class="drawing" role="img" aria-label="'+alt+'" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" fill="none" stroke="currentColor" stroke-width="1.4">'+s+'</svg>'
+const axis=(x=40,y=74,a='t',b='x',w=260,h=132)=>line(8,y,w,y)+line(x,h,x,9)+labels([x-15,y+15,'O'],[w-4,y+17,a],[x-17,15,b])
+const wave=(x,y,r,k,p,n,start=0)=>path(Array.from({length:n-start+1},(_,j)=>{let i=j+start;return (j?'L':'M')+(x+i)+' '+(y-r*Math.cos(i*Math.PI*2/k+p))}).join(' '),'stroke="var(--viz-series-1)" stroke-width="2"')
+const pv=axis(25,126,'V','p',245,126)
+const diagrams={
+'9-2':axis(42,72,'t/s','x/cm',252)+wave(42,72,48,180,2*Math.PI/3,202)+dash('M42 120H72V72M162 24V72')+labels([15,101,'−1'],[15,125,'−2'],[159,89,'1']),
+'9-3':axis()+wave(40,74,48,136,-Math.PI/2,205)+wave(40,74,48,136,-Math.PI,205)+dash('M74 26V74M108 26V74')+labels([65,19,'x₁'],[102,19,'x₂']),
+'9-6':axis()+wave(40,74,48,168,0,217)+wave(40,74,24,168,Math.PI,217)+dash('M40 26H222M40 98H222')+labels([24,30,'A'],[1,106,'−A/2'],[201,20,'x₁'],[203,117,'x₂']),
+'10-1':[0,1].map(i=>'<g transform="translate('+i*140+' 0)">'+axis(23,72,i?'t':'x','y',130,119)+wave(23,72,34,92,-Math.PI/2,98)+tx(58,139,i?'(b)':'(a)')+(i?'':line(58,23,102,23)+tx(74,17,'u'))+'</g>').join(''),
+'10-3':axis(78,74,'x','y')+wave(78,74,36,126,-Math.PI/2,173,-63)+dash('M46 74V110H78M78 38H110V74')+labels([60,39,'A'],[82,116,'−A'],[153,18,'u'])+line(178,24,136,24),
+'10-4':path('M38 34L234 63L38 115')+dot(38,34)+dot(38,115)+dot(234,63)+labels([14,35,'S₁'],[14,120,'S₂'],[242,67,'P'],[116,39,'r₁'],[119,109,'r₂'])+line(111,44.8,136,48.5)+line(111,95.6,136,89),
+'11-1':path('M90 12V36M90 44V100M90 108V134M225 12V134M42 72H225')+dot(42,72)+dot(42,113)+labels([22,76,'S'],[20,118,'S′'],[65,43,'S₁'],[65,109,'S₂'],[232,77,'O']),
+'11-2':path('M25 55H220V108H25ZM220 55H250M220 108H250')+line(236,82,236,55)+line(236,82,236,108)+line(111,8,111,54)+line(111,54,111,107)+line(130,55,130,9)+line(149,108,149,9)+labels([43,45,'n₁'],[43,86,'n₂'],[43,130,'n₃'],[244,86,'e']),
+'11-3':path('M24 63L244 44L246 59L26 78ZM24 95H246V110H24Z')+'<circle cx="60" cy="85" r="10"/><circle cx="210" cy="78.5" r="16.5"/>'+path('M60 95V137M210 95V137')+line(135,125,60,125)+line(135,125,210,125)+[85,127,169].map(x=>line(x,7,x,40)).join('')+labels([188,25,'λ'],[130,144,'L']),
+'11-8':path('M25 52H251V110H25Z')+dash('M108 4V108')+line(16,10,108,52)+line(108,52,200,10)+line(108,52,142,110)+line(142,110,176,52)+line(176,52,265,11)+line(142,110,219,145)+path('M87 42Q92 29 108 29M38 14l-5 11M62 25l-5 11M86 36l-5 11')+[47,71,95,126,148,170].map(x=>dot(x,52-Math.abs(x-108)*42/92,2)).join('')+labels([87,22,'iʙ'],[237,47,'1'],[237,104,'2']),
+'13-1':pv+path('M55 22Q175 24 219 109Q78 112 55 22Q102 89 219 109')+line(160,105,145,103)+line(155,82,141,77)+line(166,57,154,50)+labels([42,22,'a'],[224,115,'b'],[133,66,'c'],[112,117,'1'],[166,44,'2']),
+'13-2':pv+dot(91,58)+dot(176,58)+labels([86,80,'A'],[171,80,'B']),
+'13-4':line(40,125,266,125)+line(40,125,40,8)+dash('M40 34H85V125M40 102H220V125')+path('M85 34H220V102H85Z')+line(85,90,85,61)+line(127,34,168,34)+line(220,51,220,81)+line(168,102,127,102)+labels([51,15,'p/(10⁵ N·m⁻²)'],[14,39,'80'],[14,106,'20'],[24,140,'0'],[81,142,'1'],[216,142,'4'],[128,161,'V/(10⁻³ m³)'])
+}
+function picture(id,n){
+if(id==='9-1'){
+let x=n%2?95:45,y=n<2||n===4?22:108
+return fig('<circle cx="70" cy="65" r="50"/>'+line(20,65,134,65)+dash('M'+x+' 65V'+y)+line(70,65,x,y)+labels([133,70,'x'],[62,81,'O'],[n%2?90:23,y<65?81:58,n%2?'½A':'−½A'],[x-2,y<65?42:98,'A'])+['',path('M109 23Q101 15 89 11')+line(96,13,89,11)+tx(103,13,'ω'),path('M30 106Q40 116 52 120')+line(44,117,52,120)+tx(22,124,'ω'),path('M88 120Q104 115 113 103')+line(108,109,113,103)+tx(110,124,'ω'),path('M52 10Q37 15 29 25')+line(34,19,29,25)+tx(20,13,'ω')][n],'逆时针旋转矢量，箭头指向第'+[0,1,3,4,2][n]+'象限',148,132)
+}
+return fig(axis(19,126,'V','p',163,126)+[
+'',path('M45 22Q74 48 112 59V104Q69 85 45 22')+labels([85,33,'绝热'],[118,87,'等容'],[32,90,'等温'])+line(73,43,82,47)+line(112,69,112,86)+line(82,84,74,75),
+path('M42 22Q71 45 111 55L145 106Q65 87 42 22')+labels([86,34,'等温'],[128,69,'绝热'],[43,98,'绝热'])+line(77,44,86,47)+line(120,69,130,84)+line(91,83,81,74),
+path('M56 20V72Q90 98 148 106Q90 72 56 20')+labels([23,52,'等容'],[103,51,'绝热'],[63,110,'绝热'])+line(56,50,56,33)+line(89,61,100,70)+line(105,96,92,91),
+path('M43 42H103Q113 81 149 105Q80 96 43 42')+labels([59,33,'等压'],[126,65,'绝热'],[44,96,'等温'])+line(63,42,84,42)+line(110,62,119,77)+line(94,87,83,79)
+][n],'循环过程 p-V 图 '+['','绝热、等容、等温','等温、两条绝热','等容、两条绝热','等压、绝热、等温'][n],178,150)
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const letters='ABCDE',list=get('items'),score=get('score'),submit=get('submit')
+const storageKey='uniPhysics33-v1'
+let state,stored=true
+try{state=JSON.parse(localStorage.getItem(storageKey))}catch{stored=false}
+function fresh(ids){
+const orders={}
+for(const [id,key,q,...opts] of data){
+let arr=shuffle(opts.map((_,j)=>j))
+if(arr.every((v,j)=>v===j))arr.push(arr.shift())
+orders[id]=arr
+}
+return {ids:shuffle(ids),orders,a:{},last:0,done:false}
+}
+if(!state?.ids?.length||!state.ids.every(id=>data.some(d=>d[0]===id)))state=fresh(data.map(d=>d[0]))
+function draw(){
+list.innerHTML=''
+const rows=state.ids.map(id=>data.find(d=>d[0]===id)).map(([id,key,q,...choices],i)=>{
+const pic=id==='9-1'||id==='13-7',order=state.orders[id]
+if(order.every((v,k)=>v===k))order.push(order.shift())
+q=q.replaceAll('vₐ²','v<sub>A</sub>²').replaceAll('vᵦ²','v<sub>B</sub>²').replaceAll('v𝒸²','v<sub>C</sub>²').replace(/p_([ABC])/g,'p<sub>$1</sub>').replace('iᴮ','i<sub>B</sub>')
+const sec=document.createElement('section')
+sec.innerHTML='<hr><p>'+(i+1)+'．'+q+'</p>'+(diagrams[id]?fig(diagrams[id],id+' 题图',280,id==='13-4'?168:150):'')+(id==='12-5'?'<span class="text-small text-muted">原图仅拍到三个选项</span>':'')+'<div class="'+(pic?'opts':'viz-grid')+'">'+order.map((j,k)=>'<div class="'+(pic?'pic':'')+'"><label class="form-check"><input class="form-check-input" type="radio" name="phquiz'+i+'" value="'+k+'"><span class="form-check-label">'+letters[k]+'　'+(pic?picture(id,+choices[j]):choices[j])+'</span></label></div>').join('')+'</div><p class="result"></p>'
+sec.id='q'+i
+sec.querySelector('hr').remove()
+if(state.a[id]!=null)sec.querySelectorAll('input')[state.a[id]].checked=true
+sec.onchange=e=>{state.a[id]=Number(e.target.value);state.last=i;update()}
+list.append(sec)
+return {id,sec,key:order.indexOf(letters.indexOf(key)),selected:()=>sec.querySelector('input:checked')?.value}
+})
+
+const nav=get('nav'),review=get('review'),bar=get('bar')
+function jump(i){rows[i].sec.scrollIntoView({block:'start'})}
+function restart(ids){state=fresh(ids);get('panel').open=false;draw();window.scrollTo(0,0)}
+get('top').onclick=()=>{get('panel').open=true;window.scrollTo(0,0)}
+get('again').onclick=()=>{if(state.done||!Object.keys(state.a).length||confirm('清空本轮作答，重新打乱全部 33 道题？'))restart(data.map(d=>d[0]))}
+function update(){
+const n=rows.length,count=Object.keys(state.a).length,wrong=[]
+nav.innerHTML='';review.innerHTML=''
+rows.forEach((r,i)=>{
+const pick=state.a[r.id],ok=pick===r.key,b=document.createElement('button')
+b.textContent=i+1;b.className=pick==null?'':state.done&&!ok?'no':'yes'
+b.onclick=()=>{get('panel').open=false;jump(i)};nav.append(b)
+if(state.done){
+if(!ok)wrong.push(i)
+const p=r.sec.querySelector('.result')
+p.className='result '+(ok?'good':'bad')
+p.textContent=(ok?'✓ 正确':'选了 '+letters[pick]+'，正确答案 '+letters[r.key])+' · 教材 '+r.id
+r.sec.querySelectorAll('input').forEach(el=>el.disabled=true)
+}
+})
+bar.max=n;bar.value=state.done?n-wrong.length:count
+score.textContent=(state.done?'答对 '+(n-wrong.length):'已答 '+count)+' / '+n
+submit.textContent=state.done?(wrong.length?'重练错题 '+wrong.length+' 道':'再练一轮'):count===n?'提交判分':'找未答题'
+if(state.done){
+review.textContent=wrong.length?'查看错题　':'本轮全部答对！'
+wrong.forEach(i=>{const b=document.createElement('button');b.className='no';b.textContent=i+1;b.onclick=()=>jump(i);review.append(b)})
+}
+submit.onclick=()=>{
+if(state.done)return restart(wrong.length?wrong.map(i=>rows[i].id):data.map(d=>d[0]))
+const miss=rows.findIndex(r=>state.a[r.id]==null)
+if(miss>=0)return jump(miss)
+state.done=true;update();window.scrollTo(0,0)
+}
+try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{stored=false}
+get('save').textContent=stored?'已保存到本机 · '+(n===33?'全题库':'错题重练'):'当前打开方式无法保存进度，请尽量一次做完。'
+}
+update()
+if(!state.done&&Object.keys(state.a).length)requestAnimationFrame(()=>jump(state.last))
+}
+draw()
+})()
+</script></body></html>
